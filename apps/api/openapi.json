@@ -64,6 +64,54 @@
         ],
         "title": "HealthResponse",
         "type": "object"
+      },
+      "Question": {
+        "properties": {
+          "answer": {
+            "description": "La r\u00e9ponse courte",
+            "minLength": 1,
+            "title": "Answer",
+            "type": "string"
+          },
+          "explanation": {
+            "description": "L'explication en fran\u00e7ais",
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "question": {
+            "description": "La question pos\u00e9e",
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "explanation"
+        ],
+        "title": "Question",
+        "type": "object"
+      },
+      "QuestionSeries": {
+        "properties": {
+          "questions": {
+            "description": "La s\u00e9rie de questions",
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "maxItems": 8,
+            "minItems": 8,
+            "title": "Questions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "questions"
+        ],
+        "title": "QuestionSeries",
+        "type": "object"
       }
     }
   },
@@ -90,6 +138,24 @@
           }
         },
         "summary": "Report dependency status; always answers 200"
+      }
+    },
+    "/api/questions": {
+      "post": {
+        "operationId": "generate_questions",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuestionSeries"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "G\u00e9n\u00e9rer des questions quotidiennes"
       }
     }
   }
