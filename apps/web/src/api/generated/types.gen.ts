@@ -38,6 +38,51 @@ export type HealthResponse = {
     status: 'ok' | 'degraded';
 };
 
+/**
+ * Question
+ */
+export type Question = {
+    /**
+     * Answer
+     *
+     * La réponse courte
+     */
+    answer: string;
+    /**
+     * Explanation
+     *
+     * L'explication en français
+     */
+    explanation: string;
+    /**
+     * Question
+     *
+     * La question posée
+     */
+    question: string;
+};
+
+/**
+ * QuestionSeries
+ */
+export type QuestionSeries = {
+    /**
+     * Questions
+     *
+     * La série de questions
+     */
+    questions: [
+        Question,
+        Question,
+        Question,
+        Question,
+        Question,
+        Question,
+        Question,
+        Question
+    ];
+};
+
 export type HealthData = {
     body?: never;
     path?: never;
@@ -53,3 +98,19 @@ export type HealthResponses = {
 };
 
 export type HealthResponse2 = HealthResponses[keyof HealthResponses];
+
+export type GenerateQuestionsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/questions';
+};
+
+export type GenerateQuestionsResponses = {
+    /**
+     * Successful Response
+     */
+    200: QuestionSeries;
+};
+
+export type GenerateQuestionsResponse = GenerateQuestionsResponses[keyof GenerateQuestionsResponses];

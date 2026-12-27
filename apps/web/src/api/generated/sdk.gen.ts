@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { HealthData, HealthResponses } from './types.gen';
+import type { GenerateQuestionsData, GenerateQuestionsResponses, HealthData, HealthResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -25,3 +25,8 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
  * service answers. ``degraded`` when one does not; the response is 200 either way.
  */
 export const health = <ThrowOnError extends boolean = false>(options?: Options<HealthData, ThrowOnError>): RequestResult<HealthResponses, unknown, ThrowOnError> => (options?.client ?? client).get<HealthResponses, unknown, ThrowOnError>({ url: '/api/health', ...options });
+
+/**
+ * Générer des questions quotidiennes
+ */
+export const generateQuestions = <ThrowOnError extends boolean = false>(options?: Options<GenerateQuestionsData, ThrowOnError>): RequestResult<GenerateQuestionsResponses, unknown, ThrowOnError> => (options?.client ?? client).post<GenerateQuestionsResponses, unknown, ThrowOnError>({ url: '/api/questions', ...options });

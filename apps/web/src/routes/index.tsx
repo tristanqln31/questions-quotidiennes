@@ -2,7 +2,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 
 import { useAppName } from "@/app-name";
 import { useRootScreens } from "@/root-screens";
-import type { StarterScreenProps } from "@/root-screens";
+import { QuestionsPage } from "@/questions";
 
 const STARTER_PATHS = {
   // i18n-exempt: a path
@@ -11,27 +11,16 @@ const STARTER_PATHS = {
   directory: "apps/web/src/routes/",
 };
 
-const PlainStarter = ({ texts, appName, paths }: StarterScreenProps) => (
-  <main className="mx-auto flex min-h-full max-w-2xl flex-col justify-center gap-2 p-8">
-    <p className="text-sm">{texts.starterEyebrow}</p>
-    <h1 className="text-3xl font-semibold">{appName}</h1>
-    <p>
-      {texts.starterHint({
-        // Paths read left to right in any language.
-        file: <code dir="ltr">{paths.file}</code>,
-        directory: <code dir="ltr">{paths.directory}</code>,
-      })}
-    </p>
-  </main>
-);
-
-/** The starter page: the contributed screen when there is one (`root-screens.tsx`), else a plain one. */
 const Home = () => {
   const appName = useAppName();
   const { screens, texts } = useRootScreens();
-  const Screen = screens.Starter ?? PlainStarter;
+  const Starter = screens.Starter;
 
-  return <Screen texts={texts} appName={appName} paths={STARTER_PATHS} />;
+  if (Starter) {
+    return <Starter texts={texts} appName={appName} paths={STARTER_PATHS} />;
+  }
+
+  return <QuestionsPage />;
 };
 
 export const Route = createFileRoute("/")({
